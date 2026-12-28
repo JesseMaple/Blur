@@ -218,8 +218,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\self-check.ps1
 
 | 验收项 | 结论 |
 |---|---|
-| GitHub 仓库有源码、测试、示例与脚本 | 待最终推送后见远端提交；本地内容已齐 |
-| 拉取后按 README 可还原、构建、测试、发布 | 最终从 GitHub 全新克隆复验后记录于交付说明 |
+| GitHub 仓库有源码、测试、示例与脚本 | 已提交并推送到 `JesseMaple/Blur` 的 `main`；GitHub 远端与全新克隆均确认源码存在 |
+| 拉取后按 README 可还原、构建、测试、发布 | 已从 GitHub 全新克隆并按 README 原命令复验：Release 0 警告 0 错误、68/68 通过、仅生成 161,807,336 字节 `Blur.exe`；发布版自检退出码 0、五图齐全 |
 | 自动测试全绿 | 68/68 通过 |
 | 发布版单文件可独立运行 | 已实际验证自检和正常启动，161,807,336 字节 |
 | README / result README 含目录树、环境启动、测试结果、用法 | 已满足 |

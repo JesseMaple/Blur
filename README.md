@@ -131,6 +131,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\self-check.ps1 -Ou
 | `build.ps1 -Publish` | 成功，仅生成 `result\publish\Blur.exe`，161,807,336 字节 |
 | 发布版 `Blur.exe --self-check` | 成功，五个界面均离屏渲染，退出码 0 |
 | 发布版正常启动冒烟 | 进程存活，窗口标题“Blur 应用管理器”，自动生成 315 字节初始 `data\config.json` |
+| GitHub 全新克隆复验 | 已从远端重新克隆，按本 README 的原始命令完成 Release 构建、68 项测试、单文件发布与发布版自检 |
 
 测试分组与数量：
 
