@@ -68,7 +68,7 @@ dotnet publish .\src\Blur.csproj -c Release -r win-x64 --self-contained true `
 |---|---|---|
 | 框架依赖构建 | `src\bin\Release\net8.0-windows\Blur.exe` | 体积小，需要本机 .NET 8 桌面运行时 |
 | 自动化测试 | `tests\Blur.Tests\bin\Release\net8.0-windows\Blur.Tests.exe` | 68 项用例，无第三方测试框架 |
-| 单文件自包含发布 | `result\publish\Blur.exe` | 本次重建大小 161,807,336 字节；仅此一个文件 |
+| 单文件自包含发布 | `result\publish\Blur.exe` | 约 161.8 MB（154 MiB）；仅此一个文件，打包大小可能因构建目录不同相差数 KB |
 
 `result/publish/`、各 `bin/`、`obj/` 与 `.envs/` 均被 `.gitignore` 排除。因发布文件约 154 MiB，不写入 GitHub 仓库；拉取源码后重新生成即可。
 
@@ -128,7 +128,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\self-check.ps1 -Ou
 | `dotnet build .\src\Blur.csproj -c Release` | 成功，0 警告，0 错误 |
 | Release 自动化测试 | **68 项通过，0 项失败，退出码 0** |
 | `--self-check`（Release 源码运行） | 退出码 0，成功生成 5 张 PNG 和 UTF-8 日志 |
-| `build.ps1 -Publish` | 成功，仅生成 `result\publish\Blur.exe`，161,807,336 字节 |
+| `build.ps1 -Publish` | 成功，仅生成 `result\publish\Blur.exe`（约 161.8 MB） |
 | 发布版 `Blur.exe --self-check` | 成功，五个界面均离屏渲染，退出码 0 |
 | 发布版正常启动冒烟 | 进程存活，窗口标题“Blur 应用管理器”，自动生成 315 字节初始 `data\config.json` |
 | GitHub 全新克隆复验 | 已从远端重新克隆，按本 README 的原始命令完成 Release 构建、68 项测试、单文件发布与发布版自检 |
