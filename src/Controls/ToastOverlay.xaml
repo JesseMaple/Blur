@@ -1,0 +1,24 @@
+<UserControl x:Class="Blur.Controls.ToastOverlay"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             IsHitTestVisible="False"
+             Focusable="False">
+    <Grid>
+        <Border x:Name="ToastBorder"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Bottom"
+                Margin="20,0,20,28"
+                Padding="20,11"
+                CornerRadius="7"
+                Background="#E6222222"
+                Opacity="0">
+            <TextBlock x:Name="MessageText"
+                       Foreground="White"
+                       FontFamily="Microsoft YaHei UI"
+                       FontSize="14"
+                       TextAlignment="Center"
+                       TextWrapping="Wrap"
+                       MaxWidth="820" />
+        </Border>
+    </Grid>
+</UserControl>

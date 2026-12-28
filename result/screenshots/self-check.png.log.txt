@@ -1,0 +1,6 @@
+已生成：F:\secondaryUserFiles\workspace\Blur\result\screenshots\self-check.png（1186×763）
+已生成：F:\secondaryUserFiles\workspace\Blur\result\screenshots\self-check-dark.png（1186×763）
+已生成：F:\secondaryUserFiles\workspace\Blur\result\screenshots\self-check-folder.png（886×613）
+已生成：F:\secondaryUserFiles\workspace\Blur\result\screenshots\self-check-edit-app.png（586×423）
+已生成：F:\secondaryUserFiles\workspace\Blur\result\screenshots\self-check-edit-folder.png（486×323）
+自检完成：5 个界面均已渲染。

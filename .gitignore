@@ -1,0 +1,18 @@
+# 构建与开发环境产物
+**/bin/
+**/obj/
+.vs/
+.vscode/
+.envs/
+*.user
+*.suo
+
+# 程序运行时数据与发布的二进制文件
+src/data/
+result/publish/
+*.pdb
+
+# 测试临时数据与卸载脚本标记
+test_data/tmp/
+test_data/sample_apps/*.marker
+*.marker

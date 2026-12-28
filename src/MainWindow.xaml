@@ -1,0 +1,157 @@
+<Window x:Class="Blur.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:Blur.Controls"
+        Title="{Binding Title}"
+        Width="1200"
+        Height="800"
+        Background="{DynamicResource WindowBackgroundBrush}"
+        Foreground="{DynamicResource TextBrush}"
+        FontFamily="Microsoft YaHei UI"
+        FontSize="14"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display"
+        Closing="Window_Closing">
+    <Grid x:Name="RootGrid" Background="{DynamicResource WindowBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="1*" />
+            <RowDefinition Height="7*" />
+            <RowDefinition Height="2*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                Background="{DynamicResource SurfaceBrush}"
+                BorderBrush="{DynamicResource BorderBrushKey}"
+                BorderThickness="0,0,0,1"
+                Padding="36,8">
+            <Grid MaxWidth="980" VerticalAlignment="Center" HorizontalAlignment="Stretch">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid Grid.Column="0">
+                    <TextBox x:Name="NameTextBox"
+                             Height="36"
+                             Text="{Binding InputText, UpdateSourceTrigger=PropertyChanged}"
+                             IsEnabled="{Binding CanEditTopInput}"
+                             KeyDown="NameTextBox_KeyDown"
+                             LostKeyboardFocus="NameTextBox_LostKeyboardFocus" />
+                    <TextBlock Text="请输入名字..."
+                               Margin="12,0,0,0"
+                               VerticalAlignment="Center"
+                               IsHitTestVisible="False"
+                               Foreground="{DynamicResource MutedBrush}"
+                               Visibility="{Binding ShowNamePlaceholder, Converter={StaticResource BoolToVisibility}}" />
+                </Grid>
+                <Button Grid.Column="1"
+                        Content="选择"
+                        Margin="12,0,0,0"
+                        MinWidth="88"
+                        Click="ChooseButton_Click" />
+                <Button Grid.Column="2"
+                        Content="添加"
+                        Margin="10,0,0,0"
+                        MinWidth="88"
+                        IsEnabled="{Binding CanAdd}"
+                        Click="AddButton_Click" />
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1"
+                Margin="16,7,16,5"
+                Padding="2"
+                Background="{DynamicResource SurfaceBrush}"
+                BorderBrush="{DynamicResource BorderBrushKey}"
+                BorderThickness="1">
+            <Grid>
+                <Border IsHitTestVisible="False"
+                        BorderBrush="{DynamicResource InsetDarkBrush}"
+                        BorderThickness="2,2,0,0"
+                        Margin="1" />
+                <Border IsHitTestVisible="False"
+                        BorderBrush="{DynamicResource InsetLightBrush}"
+                        BorderThickness="0,0,2,2"
+                        Margin="1" />
+                <ScrollViewer Margin="9,9,9,43"
+                              VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled"
+                              CanContentScroll="False"
+                              Focusable="False">
+                    <controls:SlotBoard x:Name="Board" />
+                </ScrollViewer>
+                <Border HorizontalAlignment="Center"
+                        VerticalAlignment="Bottom"
+                        Margin="0,0,0,6"
+                        Padding="10,3"
+                        CornerRadius="5"
+                        Background="{DynamicResource PagerBackgroundBrush}">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button x:Name="PreviousPageButton"
+                                Content="上一页"
+                                MinWidth="76"
+                                MinHeight="28"
+                                Padding="12,3"
+                                Tag="-1"
+                                AllowDrop="True"
+                                IsEnabled="{Binding CanGoPrevious}"
+                                Click="PreviousPageButton_Click"
+                                DragEnter="PageButton_DragEnter"
+                                DragOver="PageButton_DragOver"
+                                DragLeave="PageButton_DragLeave"
+                                Drop="PageButton_Drop" />
+                        <TextBlock Margin="16,0"
+                                   VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextBrush}">
+                            <Run Text="{Binding CurrentPageNumber, Mode=OneWay}" /><Run Text=" / " /><Run Text="{Binding TotalPages, Mode=OneWay}" />
+                        </TextBlock>
+                        <Button x:Name="NextPageButton"
+                                Content="下一页"
+                                MinWidth="76"
+                                MinHeight="28"
+                                Padding="12,3"
+                                Tag="1"
+                                AllowDrop="True"
+                                IsEnabled="{Binding CanGoNext}"
+                                Click="NextPageButton_Click"
+                                DragEnter="PageButton_DragEnter"
+                                DragOver="PageButton_DragOver"
+                                DragLeave="PageButton_DragLeave"
+                                Drop="PageButton_Drop" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- 《TODO:主界面底栏按钮文案与右键菜单对齐》 -->
+        <Border Grid.Row="2"
+                Background="{DynamicResource SurfaceBrush}"
+                BorderBrush="{DynamicResource BorderBrushKey}"
+                BorderThickness="0,1,0,0">
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center">
+                <Button Content="修改"
+                        MinWidth="100"
+                        Margin="8,0"
+                        IsEnabled="{Binding CanModify}"
+                        Click="ModifyButton_Click" />
+                <Button Content="去除"
+                        MinWidth="100"
+                        Margin="8,0"
+                        IsEnabled="{Binding CanRemove}"
+                        Click="RemoveButton_Click" />
+                <Button Content="删除"
+                        MinWidth="100"
+                        Margin="8,0"
+                        Foreground="{DynamicResource DangerBrush}"
+                        IsEnabled="{Binding CanDelete}"
+                        Click="DeleteButton_Click" />
+            </StackPanel>
+        </Border>
+
+        <controls:ToastOverlay x:Name="Toast"
+                               Grid.RowSpan="3"
+                               Panel.ZIndex="20" />
+    </Grid>
+</Window>
